@@ -64,14 +64,14 @@ export function HeaderNav({ user }: Props) {
         <Link href="/" className="hover:text-zinc-900" onClick={close}>
           Hinário
         </Link>
-        <a
-          href="/propers/propers.html"
+        <Link
+          href="/propers"
           className="hover:text-zinc-900"
           title="Propers da Missa (canto gregoriano)"
           onClick={close}
         >
           Propers
-        </a>
+        </Link>
         {user?.role === "admin" && (
           <Link href="/admin" className="hover:text-zinc-900" onClick={close}>
             Admin

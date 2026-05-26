@@ -7,7 +7,7 @@ export async function SiteHeader() {
   const navUser = user ? { name: user.name, role: user.role } : null;
 
   return (
-    <header className="relative border-b border-zinc-200 bg-white">
+    <header className="sticky top-0 z-30 border-b border-zinc-200 bg-white/95 backdrop-blur">
       <div className="mx-auto max-w-5xl px-4 sm:px-6 py-3 sm:py-4 flex items-center justify-between gap-3">
         <Link href="/" className="font-semibold tracking-tight">
           Banco de Partituras

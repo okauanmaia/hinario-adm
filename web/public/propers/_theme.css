@@ -205,6 +205,30 @@ table, tr, td, th { background: transparent !important; color: var(--t-text); }
     float: none !important;
     margin-left: 0 !important;
   }
+  /* Top toolbar (PDF / Further PDF / Letter Paper / Include in PDF / Share)
+     loses its desktop float layout and becomes a wrapping flex row. */
+  .ss-border-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+  .ss-border-bottom > div,
+  .ss-border-bottom > a {
+    float: none !important;
+    margin: 0 !important;
+  }
+  /* Hide power-user controls that only make sense for fine-grained PDF
+     export; the simple "PDF" button still works with sensible defaults. */
+  #lnkPdf,
+  .btn-group:has(#dropdown-menu-include),
+  .btn-group:has(.dropdown-paper-size) {
+    display: none !important;
+  }
+  /* "Show integrated GABC" link sits weirdly at mobile — hide; advanced. */
+  #lnkToggleMode {
+    display: none !important;
+  }
 }
 
 /* Print: pure white, no chrome. */
