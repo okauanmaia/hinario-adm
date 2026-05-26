@@ -34,6 +34,13 @@ export default function RootLayout({
               <Link href="/" className="hover:text-zinc-900 dark:hover:text-zinc-100">
                 Hinário
               </Link>
+              <a
+                href="/propers/propers.html"
+                className="hover:text-zinc-900 dark:hover:text-zinc-100"
+                title="Propers da Missa (canto gregoriano)"
+              >
+                Propers
+              </a>
               <span className="text-zinc-400 dark:text-zinc-600" title="Em breve">
                 Acervo extra
               </span>
