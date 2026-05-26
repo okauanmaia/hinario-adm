@@ -58,8 +58,10 @@ label, .label { color: var(--t-text); }
 a { color: var(--t-accent); }
 a:hover { color: var(--t-accent-2); }
 
-/* Bootstrap nav-pills (the tabs at the top: GABC / Psalm Tone / Readings / Propers / About) */
-.nav-pills { background: transparent; }
+/* Hide the upstream tool-switcher (GABC / Psalm Tone / Readings / Propers / About).
+   We only expose the Propers Tool, accessed via our own header. */
+.nav-pills { display: none !important; }
+/* Legacy rules below kept so a future re-enable is a one-line toggle. */
 .nav-pills > li > a {
   color: var(--t-text-dim) !important;
   background: transparent !important;
