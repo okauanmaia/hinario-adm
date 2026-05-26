@@ -157,6 +157,56 @@ table, tr, td, th { background: transparent !important; color: var(--t-text); }
   border-color: var(--t-border) !important;
 }
 
+/* Mobile polish — jgabc was written for desktop. */
+@media (max-width: 640px) {
+  body {
+    padding: 8px !important;
+    font-size: 15px;
+  }
+  /* All controls full-width so they line up cleanly in a column. */
+  select,
+  .sel-mass,
+  .sel-style,
+  .small-screen,
+  select.small-screen,
+  #selOrdinary,
+  #selSunday,
+  #selSundayNovus,
+  #selSaint,
+  #selMass,
+  #selTempus,
+  #selYearNovus,
+  #selStyle {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  /* The two button-groups at the top right (PDF / Letter Paper) sit better
+     as a wrapping row pinned below the headline. */
+  .btn-group {
+    display: inline-flex !important;
+    flex-wrap: wrap;
+  }
+  /* Slight spacing tightening so the page doesn't feel like a wall of selects. */
+  div.block, .right {
+    margin-bottom: 6px;
+  }
+  /* The Asperges/Kyrie/Gloria/... rows nest their <select> inside spans.
+     Force the wrappers to fill so the inner selects can actually go 100%. */
+  .flex.right,
+  .block.right,
+  .child-main,
+  span.child-main {
+    width: 100% !important;
+    display: block !important;
+  }
+  /* The PDF link bar that floats right can wrap below on small screens. */
+  div[style*="float:right"], div[style*="float: right"] {
+    float: none !important;
+    margin-left: 0 !important;
+  }
+}
+
 /* Print: pure white, no chrome. */
 @media print {
   html, body { background: white !important; color: black !important; }
