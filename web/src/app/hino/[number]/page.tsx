@@ -39,7 +39,7 @@ export default async function HymnPage({
     <article className="mx-auto max-w-3xl px-6 py-10">
       <Link
         href="/"
-        className="text-sm text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100"
+        className="text-sm text-zinc-500 hover:text-zinc-900"
       >
         ← Voltar ao hinário
       </Link>
@@ -53,7 +53,7 @@ export default async function HymnPage({
         </h1>
       </header>
 
-      <section className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6">
+      <section className="rounded-xl border border-zinc-200 bg-white p-6">
         <LyricsView lyrics={hymn.lyrics} />
       </section>
 
@@ -70,7 +70,7 @@ export default async function HymnPage({
           {prev && (
             <Link
               href={`/hino/${prev.number}`}
-              className="text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100"
+              className="text-zinc-600 hover:text-zinc-900"
             >
               ← {String(prev.number).padStart(3, "0")} {prev.title}
             </Link>
@@ -80,7 +80,7 @@ export default async function HymnPage({
           {next && (
             <Link
               href={`/hino/${next.number}`}
-              className="text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100"
+              className="text-zinc-600 hover:text-zinc-900"
             >
               {String(next.number).padStart(3, "0")} {next.title} →
             </Link>

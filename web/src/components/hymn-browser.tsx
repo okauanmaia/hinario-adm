@@ -36,14 +36,14 @@ export function HymnBrowser({ hymns }: Props) {
 
   return (
     <div>
-      <div className="sticky top-0 z-10 -mx-6 px-6 py-3 bg-zinc-50/90 dark:bg-zinc-950/90 backdrop-blur border-b border-zinc-200 dark:border-zinc-800">
+      <div className="sticky top-0 z-10 -mx-6 px-6 py-3 bg-zinc-50/90 backdrop-blur border-b border-zinc-200">
         <input
           type="search"
           autoFocus
           placeholder="Buscar por número, título ou letra…"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          className="w-full rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-4 py-2.5 text-base outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+          className="w-full rounded-lg border border-zinc-300 bg-white px-4 py-2.5 text-base outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
         />
         <div className="mt-2 text-xs text-zinc-500">
           {results.length} resultado{results.length === 1 ? "" : "s"}
@@ -55,7 +55,7 @@ export function HymnBrowser({ hymns }: Props) {
           <li key={h.number}>
             <Link
               href={`/hino/${h.number}`}
-              className="block rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-4 py-3 hover:border-zinc-400 dark:hover:border-zinc-600 transition-colors"
+              className="block rounded-lg border border-zinc-200 bg-white px-4 py-3 hover:border-zinc-400 transition-colors"
             >
               <div className="flex items-baseline gap-3">
                 <span className="text-sm font-mono text-zinc-500 tabular-nums w-12 shrink-0">
@@ -64,7 +64,7 @@ export function HymnBrowser({ hymns }: Props) {
                 <span className="font-medium">{h.title}</span>
               </div>
               {query.trim() && (
-                <p className="mt-1 ml-15 pl-0 text-sm text-zinc-600 dark:text-zinc-400 line-clamp-2">
+                <p className="mt-1 ml-15 pl-0 text-sm text-zinc-600 line-clamp-2">
                   {snippet(h.lyrics, query, SNIPPET_LEN)}
                 </p>
               )}

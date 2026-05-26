@@ -8,7 +8,7 @@ export default function Home() {
         <h1 className="text-3xl font-semibold tracking-tight">
           Hinário da Administração
         </h1>
-        <p className="mt-2 text-zinc-600 dark:text-zinc-400">
+        <p className="mt-2 text-zinc-600">
           {hymns.length} hinos disponíveis. Busque por número, título ou trecho
           da letra.
         </p>

@@ -25,12 +25,12 @@ export function LyricsView({ lyrics }: Props) {
             key={i}
             className={
               isRefrain
-                ? "pl-4 border-l-2 border-blue-400 dark:border-blue-600 italic text-zinc-700 dark:text-zinc-300"
+                ? "pl-4 border-l-2 border-blue-400 italic text-zinc-700"
                 : ""
             }
           >
             {label && (
-              <span className="font-semibold text-zinc-900 dark:text-zinc-100 mr-2">
+              <span className="font-semibold text-zinc-900 mr-2">
                 {label}
               </span>
             )}
