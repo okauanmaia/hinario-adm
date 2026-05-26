@@ -1,0 +1,167 @@
+/*
+ * Theme override for jgabc tools to match the parent app (Banco de Partituras).
+ * Loaded after style.css / propers.css so its rules win.
+ *
+ * Strategy: dark surface for navigation, controls and text. The chant
+ * preview area (where exsurge.js renders SVG neumes) stays light so the
+ * music itself is readable in print and on screen.
+ */
+
+:root {
+  color-scheme: dark;
+  --t-bg:        #09090b;
+  --t-surface:   #18181b;
+  --t-surface-2: #27272a;
+  --t-border:    #3f3f46;
+  --t-text:      #f4f4f5;
+  --t-text-dim:  #a1a1aa;
+  --t-accent:    #3b82f6;
+  --t-accent-2:  #2563eb;
+  --t-danger:    #ef4444;
+}
+
+html, body {
+  background: var(--t-bg) !important;
+  color: var(--t-text) !important;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif !important;
+}
+
+/* Inputs, selects, textareas */
+input[type=text],
+input[type=number],
+input[type=search],
+input:not([type]),
+select,
+textarea,
+.ui-widget input,
+.ui-widget select,
+.ui-widget textarea {
+  background: var(--t-surface) !important;
+  color: var(--t-text) !important;
+  border: 1px solid var(--t-border) !important;
+  border-radius: 6px !important;
+  padding: 4px 8px !important;
+}
+textarea {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace !important;
+  font-size: 13px !important;
+  line-height: 1.5 !important;
+}
+input:focus, select:focus, textarea:focus {
+  outline: 2px solid var(--t-accent) !important;
+  outline-offset: -1px !important;
+  border-color: transparent !important;
+}
+
+/* Labels and generic text */
+label, .label, span, div, td, th, li, p, h1, h2, h3, h4, h5, h6, a, dt, dd {
+  color: inherit;
+}
+a { color: var(--t-accent); }
+a:hover { color: var(--t-text); }
+
+/* Bootstrap nav-pills (the tabs at the top: GABC / Psalm Tone / Readings / Propers / About) */
+.nav-pills { background: transparent; }
+.nav-pills > li > a {
+  color: var(--t-text-dim) !important;
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  border-radius: 6px !important;
+  padding: 6px 12px !important;
+}
+.nav-pills > li > a:hover { color: var(--t-text) !important; background: var(--t-surface) !important; }
+.nav-pills > li.active > a,
+.nav-pills > li.active > a:hover,
+.nav-pills > li.active > a:focus {
+  color: white !important;
+  background: var(--t-accent-2) !important;
+}
+
+/* Buttons */
+.btn,
+button.btn,
+a.btn {
+  background: var(--t-surface) !important;
+  color: var(--t-text) !important;
+  border: 1px solid var(--t-border) !important;
+  border-radius: 6px !important;
+}
+.btn-default { background: var(--t-surface) !important; }
+.btn-primary { background: var(--t-accent-2) !important; border-color: var(--t-accent-2) !important; color: white !important; }
+.btn-primary:hover { background: var(--t-accent) !important; }
+.btn-danger { background: var(--t-danger) !important; border-color: var(--t-danger) !important; color: white !important; }
+.btn-info { background: var(--t-surface-2) !important; }
+.btn:hover { filter: brightness(1.15); }
+.btn.active,
+.btn[aria-pressed=true] {
+  background: var(--t-accent-2) !important;
+  color: white !important;
+  border-color: var(--t-accent-2) !important;
+}
+
+/* Bootstrap dropdown menus */
+.dropdown-menu {
+  background: var(--t-surface) !important;
+  border: 1px solid var(--t-border) !important;
+  color: var(--t-text) !important;
+}
+.dropdown-menu > li > a {
+  color: var(--t-text) !important;
+}
+.dropdown-menu > li > a:hover,
+.dropdown-menu > li > a:focus {
+  background: var(--t-surface-2) !important;
+  color: var(--t-text) !important;
+}
+.dropdown-menu > .disabled > a { color: var(--t-text-dim) !important; }
+.dropdown-menu .centered-heading { color: var(--t-text-dim) !important; }
+
+/* Borders sprinkled across the layout */
+.ss-border-bottom,
+hr {
+  border-color: var(--t-surface-2) !important;
+}
+
+/* Chant preview area — keep LIGHT so neumes are readable. */
+.chant-parent,
+.chant-parent2,
+#chant-parent,
+#chant-parent2,
+.chant-preview,
+[id$="-preview"],
+[id^="custom-preview"],
+.preview-container {
+  background: white !important;
+  color: black !important;
+  border-radius: 6px;
+}
+/* Anything inside the chant preview stays in its native colors (black neumes,
+   red rubrics, etc.) — exsurge draws SVG with explicit fills. */
+.chant-preview *, [id$="-preview"] * { color: black; }
+
+/* Tables used for layouts in transcriber */
+table, tr, td, th { background: transparent !important; color: var(--t-text); }
+
+/* jQuery UI dialogs / autocomplete */
+.ui-widget-content,
+.ui-widget-header,
+.ui-menu {
+  background: var(--t-surface) !important;
+  color: var(--t-text) !important;
+  border-color: var(--t-border) !important;
+}
+.ui-menu .ui-menu-item a { color: var(--t-text) !important; }
+.ui-state-hover, .ui-state-active, .ui-state-focus {
+  background: var(--t-surface-2) !important;
+  color: var(--t-text) !important;
+  border-color: var(--t-border) !important;
+}
+
+/* "Open in tab" labels and hyperlinks inside FAQ */
+.faq .question, .faq .answer { color: var(--t-text); }
+
+/* Print: revert to plain white so chant prints cleanly. */
+@media print {
+  html, body { background: white !important; color: black !important; }
+  .nav-pills, .btn-group, .hide-print { display: none !important; }
+}
