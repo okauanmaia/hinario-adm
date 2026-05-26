@@ -7,11 +7,11 @@ export async function SiteHeader() {
 
   return (
     <header className="border-b border-zinc-200 bg-white">
-      <div className="mx-auto max-w-5xl px-6 py-4 flex items-center justify-between">
+      <div className="mx-auto max-w-5xl px-4 sm:px-6 py-3 sm:py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
         <Link href="/" className="font-semibold tracking-tight">
           Banco de Partituras
         </Link>
-        <nav className="text-sm text-zinc-600 flex gap-5 items-center">
+        <nav className="text-sm text-zinc-600 flex flex-wrap gap-x-4 gap-y-1 items-center">
           <Link href="/" className="hover:text-zinc-900">
             Hinário
           </Link>
