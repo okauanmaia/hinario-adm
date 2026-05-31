@@ -23,6 +23,7 @@ export default function RootLayout({
     <html
       lang="pt-BR"
       className={`${geistSans.variable} h-full antialiased`}
+      suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col bg-zinc-50 text-zinc-900">
         <SiteHeader />

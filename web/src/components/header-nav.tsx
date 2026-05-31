@@ -64,6 +64,9 @@ export function HeaderNav({ user }: Props) {
         <Link href="/" className="hover:text-zinc-900" onClick={close}>
           Hinário
         </Link>
+        <Link href="/hinos" className="hover:text-zinc-900" onClick={close}>
+          Hinos
+        </Link>
         <Link
           href="/propers"
           className="hover:text-zinc-900"

@@ -4,9 +4,11 @@ import { eq } from "drizzle-orm";
 import { db } from "@/db";
 import { users, emailVerificationTokens } from "@/db/schema";
 import {
+  getCurrentSessionId,
   hashPassword,
   randomToken,
   requireUser,
+  revokeAllUserSessions,
   verifyPassword,
 } from "@/lib/auth";
 import { validatePassword } from "@/lib/validators";
@@ -38,7 +40,12 @@ export async function changePasswordAction(
 
   const passwordHash = await hashPassword(next);
   await db.update(users).set({ passwordHash }).where(eq(users.id, user.id));
-  return { success: "Senha atualizada." };
+
+  // Revoke all other sessions so stolen sessions can't be reused.
+  const sessionId = await getCurrentSessionId();
+  await revokeAllUserSessions(user.id, sessionId ?? undefined);
+
+  return { success: "Senha atualizada. Outras sessões foram encerradas." };
 }
 
 export async function resendVerificationAction(
@@ -67,14 +74,15 @@ export async function resendVerificationAction(
     expiresAt: new Date(Date.now() + TOKEN_TTL_HOURS * 3600 * 1000),
   });
   const url = `${env.appUrl}/verificar-email/${token}`;
-  await sendMail({
+  // Fire-and-forget: return the success response immediately.
+  sendMail({
     to: user.email,
     subject: "Confirme seu e-mail — Banco de Partituras",
     html: `<p>Olá, ${escapeHtml(user.name)}.</p>
       <p>Para confirmar seu e-mail, clique no link abaixo:</p>
       <p><a href="${url}">${url}</a></p>
       <p>O link expira em ${TOKEN_TTL_HOURS} horas.</p>`,
-  });
+  }).catch((err) => console.error("[email] resend verification failed:", err));
 
   return { success: "Enviamos um novo e-mail de confirmação." };
 }

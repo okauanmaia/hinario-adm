@@ -22,6 +22,8 @@ export type PendingItem = {
   uploaderEmail: string;
   hymnNumber: number | null;
   hymnTitle: string | null;
+  sourceLabel: string;
+  sourceHref: string | null;
   createdAtISO: string;
 };
 
@@ -52,11 +54,7 @@ export function PendingRow({ item }: { item: PendingItem }) {
     <li className="rounded-xl border border-zinc-200 bg-white p-5">
       <div className="flex items-start justify-between gap-4">
         <div className="min-w-0">
-          <div className="text-xs text-zinc-500">
-            {item.hymnNumber != null
-              ? `Hino ${String(item.hymnNumber).padStart(3, "0")} — ${item.hymnTitle}`
-              : "Hino extra"}
-          </div>
+          <div className="text-xs text-zinc-500">{item.sourceLabel}</div>
           <h3 className="font-medium mt-0.5">{item.title}</h3>
           <div className="text-sm text-zinc-600 mt-0.5">
             {item.arrangementType}
@@ -111,12 +109,12 @@ export function PendingRow({ item }: { item: PendingItem }) {
         >
           Excluir
         </Button>
-        {item.hymnNumber != null && (
+        {item.sourceHref && (
           <Link
-            href={`/hino/${item.hymnNumber}`}
+            href={item.sourceHref}
             className="ml-auto text-sm text-zinc-600 hover:text-zinc-900 self-center"
           >
-            Ver hino →
+            Ver origem →
           </Link>
         )}
       </div>

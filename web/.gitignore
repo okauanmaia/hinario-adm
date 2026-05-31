@@ -36,6 +36,7 @@ yarn-error.log*
 
 # runtime data: SQLite DB + uploaded scores
 /data
+/dev.db
 
 # vercel
 .vercel

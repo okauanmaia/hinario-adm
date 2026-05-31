@@ -13,6 +13,7 @@ import {
   destroySession,
   hashPassword,
   randomToken,
+  revokeAllUserSessions,
   verifyPassword,
 } from "@/lib/auth";
 import {
@@ -25,6 +26,10 @@ import { sendMail } from "@/lib/email";
 import { env } from "@/lib/env";
 
 const TOKEN_TTL_HOURS = 24;
+
+// Dummy hash used to prevent timing-based email enumeration on login.
+const DUMMY_HASH =
+  "$2b$10$abcdefghijklmnopqrstuvABCDEFGHIJKLMNOPQRSTUVWXYZ012";
 
 export type ActionResult = { error?: string; success?: string };
 
@@ -69,14 +74,15 @@ export async function registerAction(
     expiresAt: new Date(Date.now() + TOKEN_TTL_HOURS * 3600 * 1000),
   });
   const verifyUrl = `${env.appUrl}/verificar-email/${token}`;
-  await sendMail({
+  // Fire-and-forget: don't block the redirect on SMTP latency.
+  sendMail({
     to: email,
     subject: "Confirme seu e-mail — Banco de Partituras",
     html: `<p>Olá, ${escapeHtml(name)}.</p>
       <p>Para confirmar seu cadastro no Banco de Partituras, clique no link abaixo:</p>
       <p><a href="${verifyUrl}">${verifyUrl}</a></p>
       <p>O link expira em ${TOKEN_TTL_HOURS} horas. Se não foi você, ignore.</p>`,
-  });
+  }).catch((err) => console.error("[email] verification send failed:", err));
 
   await createSession(userId);
   redirect("/?bem-vindo=1");
@@ -100,13 +106,14 @@ export async function loginAction(
     .from(users)
     .where(eq(users.email, email))
     .limit(1);
-  if (!row.length) return { error: "E-mail ou senha inválidos." };
-  const user = row[0];
 
-  const ok = await verifyPassword(password, user.passwordHash);
-  if (!ok) return { error: "E-mail ou senha inválidos." };
+  // Always run bcrypt to prevent timing-based email enumeration.
+  const hash = row[0]?.passwordHash ?? DUMMY_HASH;
+  const ok = await verifyPassword(password, hash);
 
-  await createSession(user.id);
+  if (!row.length || !ok) return { error: "E-mail ou senha inválidos." };
+
+  await createSession(row[0].id);
   redirect("/");
 }
 
@@ -143,14 +150,15 @@ export async function requestPasswordResetAction(
       expiresAt: new Date(Date.now() + TOKEN_TTL_HOURS * 3600 * 1000),
     });
     const url = `${env.appUrl}/redefinir-senha/${token}`;
-    await sendMail({
+    // Fire-and-forget: return the success response immediately.
+    sendMail({
       to: email,
       subject: "Redefinir senha — Banco de Partituras",
       html: `<p>Olá, ${escapeHtml(row[0].name)}.</p>
         <p>Recebemos um pedido para redefinir sua senha. Acesse:</p>
         <p><a href="${url}">${url}</a></p>
         <p>O link expira em ${TOKEN_TTL_HOURS} horas. Se não foi você, ignore.</p>`,
-    });
+    }).catch((err) => console.error("[email] password reset send failed:", err));
   }
 
   return {
@@ -191,6 +199,9 @@ export async function applyPasswordResetAction(
   await db
     .delete(passwordResetTokens)
     .where(eq(passwordResetTokens.id, token));
+
+  // Revoke all existing sessions — the password was compromised.
+  await revokeAllUserSessions(tk.userId);
 
   await createSession(tk.userId);
   redirect("/?senha-redefinida=1");
